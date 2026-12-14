@@ -56,7 +56,7 @@ export function ReportDetail({ reporte }: { reporte: ReporteDetalle }) {
               <Info label="Riesgo" value={reporte.nivelRiesgo.toLowerCase()} icon="warning" />
               <Info label="Fecha" value={formatearFechaHora(reporte.fechaCreacion)} icon="schedule" />
             </div>
-            <div className="mt-md rounded-r-lg border border-l-4 border-outline-variant border-l-primary bg-surface p-md">
+            <div className="mt-md rounded-lg border border-outline-variant bg-surface p-md">
               <p className="font-etiqueta text-etiqueta font-semibold uppercase text-on-surface-variant">Comentario ciudadano</p>
               <p className="mt-xs text-on-surface">{reporte.descripcion}</p>
             </div>
@@ -144,7 +144,7 @@ function MunicipalStatusForm({ reporteId, estadoActual }: { reporteId: string; e
 function Timeline({ estado }: { estado: string }) {
   const currentIndex = Math.max(0, timeline.indexOf(estado));
   return (
-    <div className="mt-md grid grid-cols-4 gap-xs">
+    <div className="mt-md grid grid-cols-2 sm:grid-cols-4 gap-xs">
       {timeline.map((item, index) => (
         <div key={item} className={`rounded-lg border p-sm text-center text-xs font-semibold ${index <= currentIndex ? "border-amber-200 bg-amber-50 text-amber-800" : "border-outline-variant bg-white text-on-surface-variant"}`}>
           {item.replaceAll("_", " ")}

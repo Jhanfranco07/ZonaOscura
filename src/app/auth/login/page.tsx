@@ -24,7 +24,7 @@ export default function LoginPage() {
       setError("Credenciales inválidas o usuario inactivo.");
       return;
     }
-    router.push("/");
+    router.push("/panel");
     router.refresh();
   }
 

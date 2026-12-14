@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/layout/PageHeader";
 import Link from "next/link";
 import { MunicipalStatsCards } from "@/components/municipal/MunicipalStatsCards";
 import { RecentReports } from "@/components/dashboard/RecentReports";
@@ -26,13 +27,7 @@ export default async function MunicipalPage() {
 
   return (
     <div className="flex flex-col gap-xl max-lg:gap-lg">
-      <section className="theme-hero overflow-hidden rounded-2xl border border-blue-300/40 bg-[linear-gradient(135deg,#1e4f91_0%,#1d4ed8_52%,#1e40af_100%)] p-lg text-white shadow-[0_18px_48px_rgba(37,99,235,0.18)] max-lg:p-md">
-        <p className="theme-accent font-etiqueta text-etiqueta font-semibold uppercase text-amber-200">Gestión municipal</p>
-        <h1 className="theme-text-primary mt-xs font-titulo-principal text-titulo-principal text-white max-lg:text-[30px]">Panel municipal</h1>
-        <p className="theme-text-muted mt-xs max-w-3xl text-blue-100 max-lg:text-[14px] max-lg:leading-6">
-          Indicadores para revisar reportes, evitar duplicidad de intervención y priorizar mantenimiento de alumbrado público.
-        </p>
-      </section>
+      <PageHeader titulo="Panel municipal" descripcion="Estado de los reportes de alumbrado por distrito y prioridad." />
 
       <MunicipalStatsCards data={{ ...data, criticos }} />
       <MunicipalInsightBar data={{ ...data, criticos }} />
@@ -45,7 +40,7 @@ export default async function MunicipalPage() {
               <div key={item.distrito}>
                 <div className="theme-text-muted flex justify-between gap-md text-sm">
                   <span>{item.distrito}</span>
-                  <strong className="theme-text-primary">{item._count} reportes</strong>
+                  <strong className="theme-text-primary">{item._count} {item._count === 1 ? "reporte" : "reportes"}</strong>
                 </div>
                 <div className="mt-xs h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
                   <div className="h-full rounded-full bg-safety-blue" style={{ width: `${Math.min(100, item._count * 20)}%` }} />

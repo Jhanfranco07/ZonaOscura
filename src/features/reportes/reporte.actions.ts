@@ -29,6 +29,7 @@ export async function crearReporteAction(_: unknown, formData: FormData) {
     const reporte = await crearReporte(parsed.data, ciudadanoId);
     reporteId = reporte.id;
     revalidatePath("/");
+    revalidatePath("/panel");
     revalidatePath("/mapa");
     revalidatePath("/reportes");
   } catch (error) {
@@ -46,6 +47,7 @@ export async function confirmarReporteAction(reporteId: string) {
     revalidatePath(`/reportes/${reporteId}`);
     revalidatePath("/municipal/prioridades");
     revalidatePath("/");
+    revalidatePath("/panel");
   } catch {
     return;
   }
