@@ -10,6 +10,6 @@ export async function obtenerSesion() {
 export async function requerirRol(roles: RolUsuario[]) {
   const session = await obtenerSesion();
   if (!session?.user) redirect("/auth/login");
-  if (!roles.includes(session.user.rol)) redirect("/");
+  if (!roles.includes(session.user.rol)) redirect("/panel");
   return session;
 }

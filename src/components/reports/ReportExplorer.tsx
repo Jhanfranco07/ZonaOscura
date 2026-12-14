@@ -21,12 +21,14 @@ const controlClass = "theme-control rounded-xl focus:border-amber-300 focus:ring
 
 export function ReportExplorer({
   reportes,
-  mode = "table"
+  mode = "table",
+  initialQuery = ""
 }: {
   reportes: ReporteConConteo[];
   mode?: "table" | "map" | "priority";
+  initialQuery?: string;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [distrito, setDistrito] = useState("");
   const [estado, setEstado] = useState("");
   const [prioridad, setPrioridad] = useState("");
@@ -51,8 +53,8 @@ export function ReportExplorer({
 
   return (
     <div className="flex flex-col gap-lg">
-      <Card className="theme-surface grid grid-cols-1 gap-md rounded-2xl p-md ring-1 ring-white/[0.04] lg:grid-cols-5">
-        <div className="relative">
+      <Card className="theme-surface grid grid-cols-1 gap-md rounded-2xl p-md ring-1 ring-white/[0.04] sm:grid-cols-2 xl:grid-cols-4">
+        <div className="relative sm:col-span-2 xl:col-span-4">
           <span className="theme-accent material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-safety-blue">
             search
           </span>

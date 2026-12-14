@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { Overpass } from "next/font/google";
 import "./globals.css";
 import { ResponsiveShell } from "@/components/layout/ResponsiveShell";
+
+const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass", display: "swap" });
 
 export const metadata: Metadata = {
   title: "ZonaOscura",
@@ -12,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" className={overpass.variable} suppressHydrationWarning>
       <body>
         <script
           dangerouslySetInnerHTML={{

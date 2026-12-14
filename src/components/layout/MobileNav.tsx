@@ -6,11 +6,11 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const items = [
-  { href: "/", label: "Inicio", icon: "home" },
+  { href: "/panel", label: "Inicio", icon: "home" },
   { href: "/mapa", label: "Mapa", icon: "map" },
   { href: "/reportes/nuevo", label: "Reportar", icon: "add_circle" },
   { href: "/reportes/mis-reportes", label: "Mis reportes", icon: "description" },
-  { href: "/municipal", label: "Perfil", icon: "person" }
+  { href: "/municipal", label: "Municipal", icon: "admin_panel_settings" }
 ];
 
 export function MobileNav() {
@@ -27,9 +27,9 @@ export function MobileNav() {
   }, [pathname]);
 
   return (
-    <nav className="theme-mobile-nav fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 border-t border-white/10 bg-[#0f2f63]/92 px-xs pb-2 pt-xs shadow-[0_-14px_34px_rgba(8,28,58,0.42)] backdrop-blur-xl lg:hidden">
+    <nav className="theme-mobile-nav fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 border-t border-white/10 bg-[#13234a]/92 px-xs pb-2 pt-xs shadow-[0_-14px_34px_rgba(8,28,58,0.42)] backdrop-blur-xl lg:hidden">
       {items.map((item) => {
-        const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+        const active = pathname.startsWith(item.href);
         const pending = pendingHref === item.href;
         return (
           <Link

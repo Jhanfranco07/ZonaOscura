@@ -66,8 +66,8 @@ const config: Config = {
         "texto-general": ["Inter", "sans-serif"],
         subtitulo: ["Inter", "sans-serif"],
         etiqueta: ["Inter", "sans-serif"],
-        "titulo-principal": ["Inter", "sans-serif"],
-        "titulo-seccion": ["Inter", "sans-serif"]
+        "titulo-principal": ["var(--font-overpass)", "Inter", "sans-serif"],
+        "titulo-seccion": ["var(--font-overpass)", "Inter", "sans-serif"]
       },
       fontSize: {
         "texto-general": ["16px", { lineHeight: "1.5", fontWeight: "400" }],

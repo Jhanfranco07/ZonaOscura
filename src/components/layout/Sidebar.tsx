@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Logo } from "@/components/layout/Logo";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "/", label: "Inicio", icon: "home" },
+  { href: "/panel", label: "Resumen", icon: "home" },
   { href: "/mapa", label: "Mapa de zonas", icon: "map" },
   { href: "/reportes/nuevo", label: "Nuevo reporte", icon: "add_circle" },
   { href: "/reportes", label: "Reportes", icon: "description" },
@@ -17,7 +18,6 @@ const navItems = [
 ];
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
   if (href === "/municipal") return pathname === "/municipal";
   if (href === "/reportes/nuevo") return pathname === "/reportes/nuevo";
   if (href === "/reportes") {
@@ -40,14 +40,10 @@ export function Sidebar() {
   }, [pathname]);
 
   return (
-    <aside className="theme-sidebar fixed left-0 top-0 z-20 hidden h-full w-[250px] flex-col gap-sm border-r border-slate-200/80 bg-white p-md text-slate-900 shadow-[10px_0_34px_rgba(15,23,42,0.08)] lg:flex">
-      <div className="mb-lg px-xs">
-        <div className="mb-sm flex h-11 w-11 items-center justify-center rounded-lg bg-amber-400 text-primary shadow-lg shadow-amber-500/25">
-          <span className="material-symbols-outlined fill">lightbulb</span>
-        </div>
-        <h1 className="theme-sidebar-title font-titulo-seccion text-titulo-seccion font-bold text-primary">ZonaOscura</h1>
-        <p className="theme-sidebar-muted mt-xs font-etiqueta text-etiqueta text-slate-500">Gestion de alumbrado</p>
-      </div>
+    <aside className="theme-sidebar fixed left-0 top-0 z-20 hidden h-full w-[250px] flex-col gap-sm bg-[#13234a] p-md text-white lg:flex">
+      <Link href="/" aria-label="ZonaOscura, ir a la portada" className="mb-lg px-xs pt-xs text-white">
+        <Logo />
+      </Link>
 
       <nav className="flex flex-1 flex-col gap-xs overflow-y-auto">
         {navItems.map((item) => {
@@ -62,10 +58,10 @@ export function Sidebar() {
                 if (!active) setPendingHref(item.href);
               }}
               className={cn(
-                "flex items-center gap-md rounded-lg px-md py-sm font-texto-general text-texto-general transition-all",
+                "flex items-center gap-md rounded-lg px-md py-sm text-[15px] transition-colors",
                 active || pending
-                  ? "scale-[0.98] bg-amber-400 font-semibold text-primary shadow-lg shadow-amber-500/20"
-                  : "theme-sidebar-link text-slate-600 hover:bg-blue-50 hover:text-primary"
+                  ? "bg-amber-400 font-semibold text-primary"
+                  : "text-blue-100 hover:bg-white/10 hover:text-white"
               )}
             >
               <span className={cn("material-symbols-outlined", (active || pending) && "fill")}>
@@ -77,17 +73,10 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="theme-sidebar-user mt-auto rounded-lg border border-slate-200 bg-slate-50 p-sm">
-        <div className="flex items-center gap-sm">
-          <div className="theme-sidebar-avatar flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-amber-200 bg-amber-50">
-            <span className="material-symbols-outlined text-amber-600">person</span>
-          </div>
-          <div className="min-w-0">
-            <p className="theme-sidebar-title truncate font-etiqueta text-etiqueta font-semibold text-primary">Jhan Perez</p>
-            <p className="theme-sidebar-muted truncate font-etiqueta text-[11px] text-slate-500">Usuario municipal</p>
-          </div>
-        </div>
-      </div>
+      <Link href="/" className="mt-auto flex items-center gap-sm rounded-lg px-md py-sm text-[14px] text-blue-100 hover:bg-white/10 hover:text-white">
+        <span aria-hidden className="material-symbols-outlined text-[20px]">arrow_back</span>
+        Volver a la portada
+      </Link>
     </aside>
   );
 }

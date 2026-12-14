@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/layout/PageHeader";
 import { InformePreview } from "@/components/municipal/InformePreview";
 import { PriorityList } from "@/components/municipal/PriorityList";
 import { Card } from "@/components/ui/Card";
@@ -15,11 +16,7 @@ export default async function InformesPage() {
 
   return (
     <div className="flex flex-col gap-xl">
-      <section className="rounded-lg border border-emerald-100 bg-white/85 p-lg shadow-sm">
-        <p className="font-etiqueta text-etiqueta font-semibold uppercase text-safety-green">US04 · informe priorizado</p>
-        <h1 className="mt-xs font-titulo-principal text-titulo-principal text-primary">Informes municipales</h1>
-        <p className="mt-xs text-on-surface-variant">Genera una vista previa y descarga un PDF operativo para sustentar acciones de mantenimiento.</p>
-      </section>
+      <PageHeader titulo="Informes municipales" descripcion="Revisa los casos prioritarios y descarga el informe en PDF." />
       <Card className="grid grid-cols-1 gap-md p-md lg:grid-cols-4">
         <Select><option>Todos los distritos</option><option>Pachacámac</option></Select>
         <input type="date" className="theme-control h-10 rounded-lg border border-outline-variant bg-surface-container-lowest px-md" />
